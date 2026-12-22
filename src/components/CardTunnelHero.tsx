@@ -912,7 +912,7 @@ export default function CardTunnelHero({
             >
               <div className="overflow-hidden">
                 {mode === "tunnel" ? (
-                  <h1 className="font-display text-[32px] leading-[1.06] tracking-[-0.025em] text-[#ffffff] md:text-[52px]">
+                  <h1 className="font-display text-[32px] leading-[1.06] tracking-[-0.025em] text-[#ffffff] md:text-[40px] lg:text-[52px]">
                     Mỗi tấm thẻ, một chất riêng.
                   </h1>
                 ) : (
