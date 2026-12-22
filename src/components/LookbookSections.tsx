@@ -335,12 +335,12 @@ export default function LookbookSections({
                           : "bg-[#f4f6f9] text-[#333f48] hover:bg-[#e8edf3]"
                       }`}
                     >
-                      <div className="flex items-baseline justify-between gap-4">
-                        <span className="font-display text-[20px] leading-none">
+                      <div className="flex items-center justify-between gap-3">
+                        <span className="font-display whitespace-nowrap text-[18px] leading-none sm:text-[20px]">
                           {style.title}
                         </span>
                         <span
-                          className={`text-sm ${
+                          className={`text-right text-sm ${
                             active ? "text-[#c9d2dc]" : "text-[#5c6b7a]"
                           }`}
                         >
@@ -625,7 +625,7 @@ export default function LookbookSections({
                 <button
                   type="button"
                   onClick={handleCopyHashtags}
-                  className="cursor-pointer bg-[#da291c] px-6 py-3 text-sm font-medium text-[#ffffff] transition-colors hover:bg-[#b82015]"
+                  className="cursor-pointer whitespace-nowrap bg-[#da291c] px-6 py-3 text-sm font-medium text-[#ffffff] transition-colors hover:bg-[#b82015]"
                 >
                   {copiedHashtags
                     ? "Đã sao chép hashtag dự thi"
@@ -670,7 +670,7 @@ export default function LookbookSections({
             setZoomMedia(null);
             setZoomLevel(1);
           }}
-          className="fixed inset-0 z-50 flex flex-col justify-between bg-[#252f37]/95 p-4 text-[#ffffff] md:p-8"
+          className="fixed inset-0 z-50 flex flex-col justify-between bg-[#1b2329] p-4 text-[#ffffff] md:p-8"
         >
           {/* Top toolbar */}
           <div

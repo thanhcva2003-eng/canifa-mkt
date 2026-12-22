@@ -533,34 +533,34 @@ export default function CardTunnelHero({
 
       {/* FOCUSED LOOK CARD OVERLAY (Vertical Slat Wipe) */}
       {mode === "focused" && (
-        <div className="pointer-events-none absolute inset-x-0 top-[76px] bottom-0 z-20 mx-auto flex max-w-[1360px] flex-col justify-between px-6 pb-6 md:inset-0 md:z-10 md:flex-row md:items-center md:justify-start md:px-10 md:pb-0">
-          <div className="pointer-events-auto relative w-full max-w-[720px] overflow-hidden bg-[#ffffff] text-[#333f48]">
+        <div className="pointer-events-none absolute inset-x-0 top-[68px] bottom-0 z-20 mx-auto flex max-w-[1360px] flex-col justify-between px-5 pb-4 md:inset-0 md:z-10 md:flex-row md:items-start md:justify-start md:px-10 md:pt-22 xl:items-center xl:pt-0">
+          <div className="pointer-events-auto relative flex min-h-0 flex-1 flex-col overflow-y-auto bg-[#ffffff] text-[#333f48] md:flex-none md:w-full md:max-w-[640px] md:overflow-hidden xl:max-w-[720px]">
             <div className="grid grid-cols-1 md:grid-cols-12">
-              <div className="relative order-1 aspect-[4/4.2] max-h-[44svh] overflow-hidden bg-[#f4f6f9] md:order-2 md:col-span-7 md:aspect-[4/4.8] md:max-h-none">
+              <div className="relative order-1 h-[30svh] min-h-[180px] w-full overflow-hidden bg-[#f4f6f9] sm:h-[36svh] md:order-2 md:col-span-7 md:h-[380px] xl:h-[450px]">
                 <img
                   key={`card-img-${slatKey}`}
                   src={activeLook.image}
                   alt={`${activeLook.title}, ${activeLook.category} CANIFA`}
-                  className="h-full w-full object-cover object-[center_22%]"
+                  className="h-full w-full object-cover object-top"
                 />
               </div>
 
-              <div className="order-2 flex flex-col justify-between p-5 md:order-1 md:col-span-5 md:p-8">
+              <div className="order-2 flex flex-col justify-between p-4 sm:p-5 md:order-1 md:col-span-5 md:p-7">
                 <div>
                   <div className="overflow-hidden">
                     <h2
                       key={`card-title-${slatKey}`}
-                      className="title-clip-enter font-display text-[28px] leading-[1.08] tracking-[-0.02em] text-[#333f48] md:text-[36px]"
+                      className="title-clip-enter font-display text-[24px] leading-[1.08] tracking-[-0.02em] text-[#333f48] sm:text-[28px] md:text-[32px]"
                     >
                       {activeLook.title}
                     </h2>
                   </div>
-                  <p className="mt-3 text-sm leading-relaxed text-[#5c6b7a] md:mt-4 md:text-base">
+                  <p className="mt-2.5 text-sm leading-relaxed text-[#5c6b7a] md:mt-4 md:text-base">
                     {activeLook.description}
                   </p>
                 </div>
 
-                <div className="mt-5 space-y-3 md:mt-8">
+                <div className="mt-4 space-y-2.5 md:mt-6">
                   <p className="text-sm text-[#5c6b7a]">{activeLook.paletteNote}</p>
                   <button
                     type="button"
@@ -569,7 +569,7 @@ export default function CardTunnelHero({
                       const target = document.getElementById("phoi-do");
                       target?.scrollIntoView({ behavior: "smooth" });
                     }}
-                    className="inline-flex cursor-pointer items-center gap-2 bg-[#da291c] px-5 py-2.5 text-sm font-medium text-[#ffffff] transition-colors hover:bg-[#b82015]"
+                    className="inline-flex cursor-pointer items-center gap-2 whitespace-nowrap bg-[#da291c] px-5 py-2.5 text-sm font-medium text-[#ffffff] transition-colors hover:bg-[#b82015]"
                   >
                     Xem công thức phối →
                   </button>
@@ -593,11 +593,11 @@ export default function CardTunnelHero({
           </div>
 
           {/* Mobile-only clean bottom bar inside focused mode */}
-          <div className="pointer-events-auto mt-4 flex w-full items-center justify-between bg-[#252f37] px-4 py-3 md:hidden">
+          <div className="pointer-events-auto mt-3 flex w-full shrink-0 items-center justify-between bg-[#252f37] px-3 py-2.5 md:hidden">
             <button
               type="button"
               onClick={() => selectLook(activeIndex - 1, true)}
-              className="cursor-pointer bg-[#333f48] px-4 py-2 text-sm text-[#ffffff]"
+              className="cursor-pointer whitespace-nowrap bg-[#333f48] px-4 py-2 text-sm text-[#ffffff]"
               aria-label="Look trước"
             >
               ← Trước
@@ -608,14 +608,14 @@ export default function CardTunnelHero({
                 setMode("tunnel");
                 setShowIndexRail(false);
               }}
-              className="cursor-pointer px-3 py-2 text-sm text-[#c9d2dc]"
+              className="cursor-pointer whitespace-nowrap px-3 py-2 text-sm text-[#c9d2dc]"
             >
               Đóng thẻ
             </button>
             <button
               type="button"
               onClick={() => selectLook(activeIndex + 1, true)}
-              className="cursor-pointer bg-[#333f48] px-4 py-2 text-sm text-[#ffffff]"
+              className="cursor-pointer whitespace-nowrap bg-[#333f48] px-4 py-2 text-sm text-[#ffffff]"
               aria-label="Look tiếp theo"
             >
               Tiếp →
@@ -624,11 +624,11 @@ export default function CardTunnelHero({
         </div>
       )}
 
-      {/* RIGHT-SIDE VERTICAL INDEX RAIL */}
+      {/* RIGHT-SIDE VERTICAL INDEX RAIL — shown from lg (>=1024px) so it never collides on 768px tablets */}
       {(mode === "focused" || showIndexRail) && (
         <aside
           aria-label="Danh sách các Look mùa đông"
-          className="absolute right-6 top-1/2 z-20 hidden -translate-y-1/2 flex-col items-end gap-2.5 md:right-10 md:flex"
+          className="absolute right-6 top-1/2 z-20 hidden -translate-y-1/2 flex-col items-end gap-2.5 lg:right-10 lg:flex"
         >
           {TUNNEL_LOOKS.map((look, idx) => {
             const isActive = idx === activeIndex;
@@ -657,16 +657,20 @@ export default function CardTunnelHero({
 
       {/* BOTTOM EDITORIAL HUD */}
       <div
-        className={`pointer-events-none absolute inset-x-0 bottom-0 z-20 py-5 pb-7 md:py-7 md:pb-10 ${
+        className={`pointer-events-none absolute inset-x-0 bottom-0 z-20 py-5 pb-7 md:py-6 md:pb-8 ${
           mode === "focused"
             ? "hidden md:block md:bg-transparent"
             : "block bg-[#ffffff]/94 md:bg-transparent"
         }`}
       >
-        <div className="mx-auto flex w-full max-w-[1360px] flex-col items-start justify-between gap-6 px-6 md:flex-row md:items-end md:px-10">
+        <div
+          className={`mx-auto flex w-full max-w-[1360px] flex-col items-start justify-between gap-5 px-6 md:px-10 ${
+            mode === "focused" ? "lg:flex-row lg:items-end" : "md:flex-row md:items-end"
+          }`}
+        >
           {/* Bottom-left helper / mode controls */}
           <div
-            className={`pointer-events-auto hidden items-center gap-4 text-sm md:flex ${
+            className={`pointer-events-auto hidden shrink-0 items-center gap-4 text-sm md:flex ${
               mode === "focused" ? "text-[#c9d2dc]" : "text-[#5c6b7a]"
             }`}
           >
@@ -677,7 +681,7 @@ export default function CardTunnelHero({
                 <button
                   type="button"
                   onClick={() => selectLook(activeIndex - 1, true)}
-                  className="cursor-pointer bg-[#252f37] px-4 py-2 text-sm text-[#ffffff] transition-colors hover:bg-[#1b2329]"
+                  className="cursor-pointer whitespace-nowrap bg-[#252f37] px-4 py-2 text-sm text-[#ffffff] transition-colors hover:bg-[#1b2329]"
                   aria-label="Look trước"
                 >
                   ← Trước
@@ -685,7 +689,7 @@ export default function CardTunnelHero({
                 <button
                   type="button"
                   onClick={() => selectLook(activeIndex + 1, true)}
-                  className="cursor-pointer bg-[#252f37] px-4 py-2 text-sm text-[#ffffff] transition-colors hover:bg-[#1b2329]"
+                  className="cursor-pointer whitespace-nowrap bg-[#252f37] px-4 py-2 text-sm text-[#ffffff] transition-colors hover:bg-[#1b2329]"
                   aria-label="Look tiếp theo"
                 >
                   Tiếp →
@@ -696,7 +700,7 @@ export default function CardTunnelHero({
                     setMode("tunnel");
                     setShowIndexRail(false);
                   }}
-                  className="cursor-pointer px-3 py-2 text-sm text-[#c9d2dc] transition-colors hover:text-[#ffffff]"
+                  className="cursor-pointer whitespace-nowrap px-3 py-2 text-sm text-[#c9d2dc] transition-colors hover:text-[#ffffff]"
                 >
                   Đóng thẻ
                 </button>
@@ -705,7 +709,11 @@ export default function CardTunnelHero({
           </div>
 
           {/* Bottom-right headline & CANIFA Red primary CTA */}
-          <div className="pointer-events-auto max-w-[540px] text-left md:text-right">
+          <div
+            className={`pointer-events-auto max-w-[540px] text-left ${
+              mode === "focused" ? "lg:text-right" : "md:text-right"
+            }`}
+          >
             <div className="overflow-hidden">
               {mode === "tunnel" ? (
                 <h1 className="font-display text-[32px] leading-[1.06] tracking-[-0.025em] text-[#333f48] md:text-[52px]">
@@ -714,7 +722,7 @@ export default function CardTunnelHero({
               ) : (
                 <h1
                   key={`hud-title-${slatKey}`}
-                  className="title-clip-enter font-display text-[32px] leading-[1.06] tracking-[-0.025em] text-[#ffffff] md:text-[52px]"
+                  className="title-clip-enter font-display text-[32px] leading-[1.06] tracking-[-0.025em] text-[#ffffff] lg:text-[42px] xl:text-[52px]"
                 >
                   {activeLook.title}
                 </h1>
@@ -722,8 +730,8 @@ export default function CardTunnelHero({
             </div>
 
             <p
-              className={`mt-3 text-base leading-relaxed md:ml-auto md:max-w-[460px] ${
-                mode === "focused" ? "text-[#e1e7ee]" : "text-[#5c6b7a]"
+              className={`mt-2.5 text-base leading-relaxed md:max-w-[460px] ${
+                mode === "focused" ? "text-[#e1e7ee] lg:ml-auto" : "text-[#5c6b7a] md:ml-auto"
               }`}
             >
               {mode === "tunnel"
@@ -731,19 +739,23 @@ export default function CardTunnelHero({
                 : `“${activeLook.quote}”`}
             </p>
 
-            <div className="mt-5 flex flex-wrap items-center gap-5 md:justify-end">
+            <div
+              className={`mt-4 flex flex-wrap items-center gap-5 ${
+                mode === "focused" ? "lg:justify-end" : "md:justify-end"
+              }`}
+            >
               {mode === "tunnel" ? (
                 <>
                   <button
                     type="button"
                     onClick={() => selectLook(0, true)}
-                    className="cursor-pointer bg-[#da291c] px-6 py-3 text-sm font-medium text-[#ffffff] transition-colors hover:bg-[#b82015]"
+                    className="cursor-pointer whitespace-nowrap bg-[#da291c] px-6 py-3 text-sm font-medium text-[#ffffff] transition-colors hover:bg-[#b82015]"
                   >
                     Mở từng Look →
                   </button>
                   <a
                     href="#mo-dau"
-                    className="py-3 text-sm font-medium text-[#333f48] underline decoration-[#74869b] underline-offset-8 transition-colors hover:text-[#da291c]"
+                    className="whitespace-nowrap py-3 text-sm font-medium text-[#333f48] underline decoration-[#74869b] underline-offset-8 transition-colors hover:text-[#da291c]"
                   >
                     Đọc câu chuyện mùa đông ↓
                   </a>
@@ -753,7 +765,7 @@ export default function CardTunnelHero({
                   <a
                     href="#phoi-do"
                     onClick={() => onSelectLookForPage?.(activeLook.id)}
-                    className="bg-[#da291c] px-6 py-3 text-sm font-medium text-[#ffffff] transition-colors hover:bg-[#b82015]"
+                    className="whitespace-nowrap bg-[#da291c] px-6 py-3 text-sm font-medium text-[#ffffff] transition-colors hover:bg-[#b82015]"
                   >
                     Bước vào bộ sưu tập →
                   </a>
@@ -763,7 +775,7 @@ export default function CardTunnelHero({
                       setMode("tunnel");
                       setShowIndexRail(false);
                     }}
-                    className="cursor-pointer py-3 text-sm text-[#e1e7ee] transition-colors hover:text-[#ffffff]"
+                    className="cursor-pointer whitespace-nowrap py-3 text-sm text-[#e1e7ee] transition-colors hover:text-[#ffffff]"
                   >
                     Quay lại hành lang ↗
                   </button>
