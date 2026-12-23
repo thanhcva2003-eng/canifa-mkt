@@ -22,7 +22,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="vi" className={roboto.variable}>
-      <body className="bg-[#ffffff] text-[#333f48] antialiased">{children}</body>
+      <body className="bg-[#faf6f0] text-[#3b2322] antialiased">{children}</body>
     </html>
   );
 }

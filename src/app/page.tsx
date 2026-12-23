@@ -9,7 +9,7 @@ export default function HomePage() {
   const [pageTargetLookId, setPageTargetLookId] = useState<string | null>(null);
 
   return (
-    <main className="min-h-svh bg-[#ffffff] text-[#333f48]">
+    <main className="min-h-svh bg-[#faf6f0] text-[#3b2322]">
       <CardTunnelHero
         selectedLookId={tunnelTargetLookId}
         onSelectLookForPage={(id) => setPageTargetLookId(id)}

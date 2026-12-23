@@ -1,7 +1,9 @@
 export interface TunnelLook {
   id: string;
+  lookNumber?: string;
   title: string;
   shortTitle: string;
+  subtitle?: string;
   category: string;
   lookTag: string;
   quote: string;
@@ -21,116 +23,170 @@ export interface MaterialChapter {
   image: string;
   proofImage?: string;
   proofCaption?: string;
-  tone: "dark" | "stone";
 }
 
-export interface StyleVersion {
-  id: string;
-  occasion: string;
-  title: string;
+export interface QuizOption {
+  key: "A" | "B" | "C" | "D";
+  text: string;
+}
+
+export interface QuizQuestion {
+  id: number;
+  question: string;
+  options: QuizOption[];
+}
+
+export interface QuizResultProfile {
+  key: "A" | "B" | "C" | "D";
+  styleName: string;
+  tagline: string;
   description: string;
-  formula: string;
+  recommendedLookId: string;
   image: string;
+  suggestedItems: string[];
 }
 
 export const TUNNEL_LOOKS: TunnelLook[] = [
   {
     id: "office-chic",
+    lookNumber: "LOOK 01",
     title: "Office Chic",
     shortTitle: "Office Chic",
+    subtitle: "Thanh lịch nhưng không nhàm chán",
     category: "Thanh lịch công sở",
-    lookTag: "Phối lớp tinh tế",
-    quote: "Ai nói trang phục công sở mùa đông phải gắn liền với những gam màu trầm và cách phối đồ cứng nhắc?",
+    lookTag: "LOOK 01 · Thanh lịch nhưng không nhàm chán",
+    quote:
+      "Ai nói trang phục công sở mùa đông phải gắn liền với những gam màu trầm và cách phối đồ cứng nhắc?",
     description:
-      "Áo len Woolmark tông sáng phối cùng áo khoác dạ dáng ngắn và chân váy chữ A mang lại vẻ ngoài chỉn chu mà vẫn nhẹ nhàng suốt cả ngày làm việc.",
+      "Ai nói trang phục công sở mùa đông phải gắn liền với những gam màu trầm và cách phối đồ cứng nhắc? Kết hợp áo len cùng quần âu hoặc áo khoác dáng thanh lịch để tạo nên diện mạo chỉn chu nhưng vẫn có điểm nhấn riêng.",
     image: "/images/office-chic-news.jpg",
     secondaryImage: "/images/office-chic-cafe.jpg",
-    pieces: ["Áo len Woolmark cổ tròn", "Áo khoác dạ ngắn tông sáng", "Chân váy chữ A & bốt cổ thấp"],
-    paletteNote: "Trắng đá · Nâu camel · Đen than",
+    pieces: [
+      "Áo len Woolmark cổ tròn hoặc cổ cao",
+      "Quần âu hoặc chân váy đứng phom",
+      "Áo khoác dáng thanh lịch (blazer / măng tô)",
+    ],
+    paletteNote: "Trắng kem · Nâu camel · Xám thanh lịch",
   },
   {
     id: "street-style",
+    lookNumber: "LOOK 02",
     title: "Street Style",
     shortTitle: "Street Style",
+    subtitle: "Năng động, tự do xuống phố",
     category: "Năng động xuống phố",
-    lookTag: "Phóng khoáng",
-    quote: "Nếu bạn yêu thích sự trẻ trung và thoải mái, đừng ngần ngại thử nghiệm những cách phối đồ phóng khoáng hơn.",
+    lookTag: "LOOK 02 · Năng động, tự do xuống phố",
+    quote:
+      "Chỉ cần thay đổi màu sắc hay kiểu dáng, bạn đã có thể biến hóa outfit quen thuộc thành diện mạo đầy năng lượng.",
     description:
-      "Len kẻ ngang phom rộng kết hợp quần denim ống suông và mũ nồi tạo nhịp điệu trẻ trung, tự do cho những buổi hẹn cuối tuần.",
+      "Nếu yêu thích sự trẻ trung và thoải mái, hãy thử kết hợp áo nỉ hoặc áo len cùng quần jeans và sneaker. Chỉ cần thay đổi màu sắc hay kiểu dáng, bạn đã có thể biến hóa outfit quen thuộc thành diện mạo đầy năng lượng.",
     image: "/images/street-stripe-knit.jpg",
     secondaryImage: "/images/street-hoodie-couple.jpg",
-    pieces: ["Áo len kẻ ngang dáng rộng", "Áo giữ nhiệt Warm Plus bên trong", "Quần jeans ống đứng & sneaker"],
-    paletteNote: "Xanh navy · Trắng sáng · Đỏ rượu",
+    pieces: [
+      "Áo nỉ, hoodie hoặc áo len dáng rộng",
+      "Áo giữ nhiệt Warm Plus lớp trong",
+      "Quần jeans ống rộng & sneaker năng động",
+    ],
+    paletteNote: "Xanh navy · Trắng sáng · Đỏ nổi bật",
   },
   {
     id: "minimal-style",
+    lookNumber: "LOOK 03",
     title: "Minimal Style",
     shortTitle: "Minimal Style",
-    category: "Tối giản có gu",
-    lookTag: "Phom dáng chuẩn mực",
-    quote: "Không cần quá nhiều màu sắc hay phụ kiện, phong cách tối giản vẫn có thể tạo nên sức hút riêng.",
+    subtitle: "Tối giản nhưng có gu",
+    category: "Tối giản tinh tế",
+    lookTag: "LOOK 03 · Tối giản nhưng có gu",
+    quote:
+      "Không cần quá nhiều màu sắc hay phụ kiện, phong cách tối giản vẫn tạo nên sức hút riêng.",
     description:
-      "Bảng màu đơn sắc trung tính trên nền chất liệu len mịn và áo khoác phom gọn giúp tôn lên đường nét tự nhiên mà không cần cầu kỳ.",
+      "Không cần quá nhiều màu sắc hay phụ kiện, phong cách tối giản vẫn tạo nên sức hút riêng. Những item có thiết kế cơ bản, gam màu trung tính khi kết hợp hài hòa sẽ mang đến vẻ ngoài tinh tế, dễ ứng dụng trong nhiều hoàn cảnh.",
     image: "/images/minimal-refined-ease.jpg",
     secondaryImage: "/images/minimal-camel-couple.jpg",
-    pieces: ["Váy len ôm mềm mại", "Áo khoác cardigan đồng tông", "Phụ kiện da tối giản"],
-    paletteNote: "Be cát · Xám đá · Nâu hạt dẻ",
+    pieces: [
+      "Áo len basic hoặc cardigan tông trung tính",
+      "Áo giữ nhiệt Warm Plus ôm gọn",
+      "Quần ống suông hoặc chân váy tối giản",
+    ],
+    paletteNote: "Be cát · Kem sữa · Nâu hạt dẻ",
   },
   {
     id: "family-look",
+    lookNumber: "LOOK 04",
     title: "Family Look",
     shortTitle: "Family Look",
+    subtitle: "Cùng nhau ấm áp, cùng nhau có gu",
     category: "Gắn kết gia đình",
-    lookTag: "Ấm áp đồng điệu",
-    quote: "Mùa đông sẽ thêm ý nghĩa khi cả gia đình cùng nhau tạo nên những khoảnh khắc đáng nhớ.",
+    lookTag: "LOOK 04 · Cùng nhau ấm áp, cùng nhau có gu",
+    quote:
+      "Không nhất thiết phải mặc giống nhau, mỗi thành viên vẫn có thể thể hiện cá tính riêng trong tổng thể gắn kết.",
     description:
-      "Không cần mặc giống hệt nhau, mỗi thành viên vẫn giữ cá tính riêng qua độ dày chất liệu và phom dáng nhưng cùng chung một nhịp điệu màu sắc.",
+      "Mùa đông sẽ thêm ý nghĩa khi cả gia đình cùng lựa chọn những trang phục vừa thoải mái, vừa hài hòa về màu sắc và phong cách. Không nhất thiết phải mặc giống nhau, mỗi thành viên vẫn có thể thể hiện cá tính riêng trong tổng thể gắn kết.",
     image: "/images/family-minimal-trio.jpg",
     secondaryImage: "/images/family-holiday-colors.jpg",
-    pieces: ["Đồ nỉ gia đình mềm ấm", "Áo len đồng điệu tông xám sáng", "Áo khoác nhẹ cho bé"],
-    paletteNote: "Xám đá · Trắng sữa · Đỏ lễ hội",
+    pieces: [
+      "Bộ đồ nỉ gia đình mềm ấm, dễ vận động",
+      "Áo len đồng điệu bảng màu trung tính & đỏ lễ hội",
+      "Áo khoác lông vũ nhẹ ấm cho cả nhà",
+    ],
+    paletteNote: "Xám sáng · Kem ấm · Đỏ CANIFA",
   },
   {
     id: "woolmark-study",
     title: "Woolmark Knit",
     shortTitle: "Woolmark",
-    category: "Chất liệu len chứng nhận",
-    lookTag: "Thanh lịch bền vững",
-    quote: "Vẻ đẹp tinh tế từ sợi len tự nhiên, giữ ấm vừa đủ và dễ ứng dụng trong mọi hoàn cảnh.",
+    category: "Nét thanh lịch từ chất len",
+    lookTag: "Chất liệu Woolmark",
+    quote:
+      "Vẻ đẹp tinh tế, dễ ứng dụng từ chất liệu len chứng nhận quốc tế Woolmark.",
     description:
-      "Những thiết kế len đạt chứng nhận Woolmark của CANIFA mang lại bề mặt mịn, thoáng khí và phom dáng bền đẹp qua nhiều mùa đông.",
+      "Những sản phẩm len sử dụng len được chứng nhận Woolmark là lựa chọn dành cho những ai yêu thích chất liệu len và vẻ đẹp tinh tế, dễ ứng dụng.",
     image: "/images/woolmark-knit-flatlay.jpg",
     secondaryImage: "/images/cert-woolmark.jpg",
-    pieces: ["Len lông cừu chứng nhận Woolmark", "Cardigan dệt gân", "Áo gile len họa tiết quả trám"],
+    pieces: [
+      "Len lông cừu chứng nhận Woolmark",
+      "Cardigan dệt gân mềm mịn",
+      "Áo gile len họa tiết quả trám",
+    ],
     paletteNote: "Xanh rêu · Tím khói · Trắng tự nhiên",
   },
   {
     id: "warm-plus",
     title: "Warm Plus",
     shortTitle: "Warm Plus",
-    category: "Lớp giữ nhiệt linh hoạt",
-    lookTag: "Layering gọn gàng",
-    quote: "Thêm một lớp ấm mỏng nhẹ bên trong để mở ra thêm nhiều cách phối trang phục bên ngoài.",
+    category: "Thêm một lớp ấm, thêm nhiều cách phối",
+    lookTag: "Lớp giữ nhiệt linh hoạt",
+    quote:
+      "Đừng để những ngày lạnh khiến bạn phải bó hẹp lựa chọn trang phục.",
     description:
-      "Áo giữ nhiệt Warm Plus ôm gọn cơ thể, kết hợp linh hoạt cùng sơ mi, áo len hay áo khoác mà tổng thể vẫn thanh thoát.",
+      "Áo giữ nhiệt Warm Plus có thể trở thành lớp áo bên trong, kết hợp cùng áo sơ mi, áo len hoặc áo khoác bên ngoài, linh hoạt và gọn gàng trong tổng thể.",
     image: "/images/layering-editorial-duo.jpg",
     secondaryImage: "/images/warmplus-inner-layer.jpg",
-    pieces: ["Áo giữ nhiệt Warm Plus cổ cao", "Sơ mi hoặc áo len lớp giữa", "Áo khoác ngoài nhẹ dáng"],
-    paletteNote: "Đỏ trầm · Be sáng · Đen tuyền",
+    pieces: [
+      "Áo giữ nhiệt Warm Plus cổ cao / cổ tròn",
+      "Sơ mi hoặc áo len lớp giữa",
+      "Áo khoác ngoài nhẹ dáng",
+    ],
+    paletteNote: "Đỏ trầm · Be sáng · Trắng kem",
   },
   {
     id: "down-jacket",
     title: "Lông vũ 100%",
     shortTitle: "Lông vũ 100%",
-    category: "Chống gió ngày lạnh sâu",
+    category: "Đồng hành cùng những ngày gió lạnh",
     lookTag: "Nhẹ mà ấm",
-    quote: "Khi nhiệt độ giảm sâu, một chiếc áo khoác lông vũ nhẹ tênh trở thành người bạn đồng hành không thể thiếu.",
+    quote:
+      "Khi nhiệt độ giảm sâu, một chiếc áo khoác phù hợp sẽ trở thành người bạn đồng hành không thể thiếu.",
     description:
-      "Áo khoác và gile lông vũ 100% CANIFA giữ nhiệt tối ưu cho đường đi làm, những buổi dạo phố hay chuyến đi cuối tuần.",
+      "Các sản phẩm áo khoác lông vũ 100% của CANIFA mang đến thêm lựa chọn cho những ngày lạnh, phù hợp từ đường đi làm đến những buổi dạo phố hay chuyến đi cuối tuần.",
     image: "/images/down-puffer-vest.jpg",
     secondaryImage: "/images/material-kids-coat.jpg",
-    pieces: ["Áo gile lông vũ 100%", "Áo khoác phao siêu nhẹ", "Phối lớp cùng len mỏng"],
-    paletteNote: "Trắng tuyết · Oải hương nhạt · Xám nhạt",
+    pieces: [
+      "Áo khoác lông vũ 100% siêu nhẹ",
+      "Áo gile lông vũ phối layering",
+      "Phối cùng len mỏng và quần jeans",
+    ],
+    paletteNote: "Trắng tuyết · Oải hương nhạt · Be sáng",
   },
   {
     id: "cafe-tailor",
@@ -138,13 +194,18 @@ export const TUNNEL_LOOKS: TunnelLook[] = [
     shortTitle: "Quiet Camel",
     category: "Nhịp phố mùa lạnh",
     lookTag: "Sắc ấm đầu đông",
-    quote: "Một chút sắc sáng ấm áp giữa phố đông đủ để đánh thức cảm hứng mặc đẹp mỗi sáng.",
+    quote:
+      "Một chút sắc sáng ấm áp giữa phố đông đủ để đánh thức cảm hứng mặc đẹp mỗi sáng.",
     description:
-      "Cách phối đơn giản giữa áo khoác sáng màu, chân váy ngắn và sơ mi cổ đức mang lại tinh thần phóng khoáng pha lẫn cổ điển.",
+      "Cách phối đơn giản giữa áo khoác sáng màu, chân váy và sơ mi mang lại tinh thần phóng khoáng pha lẫn nét thanh lịch hiện đại.",
     image: "/images/office-chic-cafe.jpg",
     secondaryImage: "/images/mix-shirt-layering.jpg",
-    pieces: ["Áo khoác dạ sáng", "Áo len cổ lọ mỏng", "Chân váy đồng màu"],
-    paletteNote: "Đá sáng · Nâu gỗ · Đen nhám",
+    pieces: [
+      "Áo khoác dạ sáng màu",
+      "Áo len cổ lọ mỏng",
+      "Chân váy đồng tông ấm",
+    ],
+    paletteNote: "Kem đá · Nâu gỗ · Camel ấm",
   },
   {
     id: "holiday-warmth",
@@ -152,130 +213,253 @@ export const TUNNEL_LOOKS: TunnelLook[] = [
     shortTitle: "Sắc mùa lễ",
     category: "Tủ đồ cuối năm",
     lookTag: "Đổi mới gam màu",
-    quote: "Đừng ngại thử một gam màu mới hay cách phối bạn chưa từng nghĩ tới trong mùa đông này.",
+    quote:
+      "Hãy thử một cách phối mới, chọn một gam màu khác biệt và tự tin xuất hiện với diện mạo mà bạn yêu thích.",
     description:
-      "Điểm xuyết sắc đỏ trầm trên nền sáng và navy tạo nên nguồn năng lượng rạng rỡ cho những ngày cuối năm se lạnh.",
+      "Điểm xuyết sắc đỏ CANIFA rực rỡ trên nền kem sáng mang lại nguồn năng lượng ấm áp cho những ngày cuối năm se lạnh.",
     image: "/images/family-holiday-colors.jpg",
     secondaryImage: "/images/mix-match-flatlay.jpg",
-    pieces: ["Áo len đỏ nổi bật", "Áo khoác dáng dài trung tính", "Chân váy xếp ly tối màu"],
-    paletteNote: "Đỏ lễ hội · Trắng đá · Xanh đậm",
+    pieces: [
+      "Áo len đỏ CANIFA nổi bật",
+      "Áo khoác dáng dài trung tính",
+      "Phụ kiện len đồng điệu",
+    ],
+    paletteNote: "Đỏ CANIFA · Trắng kem · Xanh navy",
   },
 ];
 
 export const MATERIAL_CHAPTERS: MaterialChapter[] = [
   {
     id: "woolmark",
-    name: "Woolmark",
-    headline: "Len chứng nhận Woolmark",
-    lead: "Một chiếc áo len luôn là món đồ khó thiếu trong tủ quần áo mùa đông. Không chỉ mang lại cảm giác ấm áp, len còn dễ dàng kết hợp từ phong cách công sở chỉn chu đến những outfit dạo phố nhẹ nhàng.",
+    name: "WOOLMARK",
+    headline: "WOOLMARK – Nét thanh lịch từ chất len",
+    lead: "Một chiếc áo len luôn là món đồ khó thiếu trong tủ quần áo mùa đông. Không chỉ mang lại cảm giác ấm áp, len còn dễ dàng kết hợp với nhiều kiểu trang phục, từ phong cách công sở chỉn chu đến những outfit dạo phố nhẹ nhàng.",
     detail:
-      "Những sản phẩm sử dụng len được chứng nhận Woolmark là lựa chọn dành cho người yêu vẻ đẹp tinh tế, dễ ứng dụng. Chỉ cần kết hợp cùng quần âu, chân váy hay chiếc áo khoác phù hợp, bạn đã có diện mạo mới mẻ mà không cần chi tiết cầu kỳ.",
+      "Những sản phẩm len sử dụng len được chứng nhận Woolmark là lựa chọn dành cho những ai yêu thích chất liệu len và vẻ đẹp tinh tế, dễ ứng dụng. Chỉ cần kết hợp cùng quần âu, chân váy hay một chiếc áo khoác phù hợp, bạn đã có thể tạo nên diện mạo mới mẻ mà không cần quá nhiều chi tiết cầu kỳ.",
     image: "/images/woolmark-knit-flatlay.jpg",
     proofImage: "/images/cert-woolmark.jpg",
-    proofCaption: "CANIFA là thương hiệu thời trang đầu tiên tại Việt Nam nhận chứng chỉ Woolmark.",
-    tone: "dark",
+    proofCaption:
+      "CANIFA là thương hiệu thời trang đầu tiên tại Việt Nam đạt chứng chỉ len quốc tế Woolmark.",
   },
   {
     id: "warm-plus",
-    name: "Warm Plus",
-    headline: "Lớp giữ nhiệt Warm Plus",
-    lead: "Đừng để những ngày lạnh khiến bạn phải bó hẹp lựa chọn trang phục. Áo giữ nhiệt Warm Plus trở thành lớp áo bên trong, kết hợp mượt mà cùng sơ mi, áo len hoặc áo khoác bên ngoài.",
+    name: "WARM PLUS",
+    headline: "WARM PLUS – Thêm một lớp ấm, thêm nhiều cách phối",
+    lead: "Đừng để những ngày lạnh khiến bạn phải bó hẹp lựa chọn trang phục. Áo giữ nhiệt Warm Plus có thể trở thành lớp áo bên trong, kết hợp cùng áo sơ mi, áo len hoặc áo khoác bên ngoài.",
     detail:
-      "Đây là giải pháp giúp bạn linh hoạt hơn khi phối nhiều lớp trang phục, giữ cơ thể ấm áp mà tổng thể vẫn gọn gàng, thanh thoát trong từng chuyển động.",
+      "Đây là lựa chọn giúp bạn linh hoạt hơn khi phối nhiều lớp trang phục, đồng thời vẫn hướng đến sự gọn gàng trong tổng thể.",
     image: "/images/layering-editorial-duo.jpg",
     proofImage: "/images/warmplus-inner-layer.jpg",
-    proofCaption: "Phối lớp linh hoạt với áo giữ nhiệt Warm Plus bên trong.",
-    tone: "stone",
+    proofCaption:
+      "Áo giữ nhiệt Warm Plus ôm gọn cơ thể, mở ra nhiều công thức layering mùa đông.",
   },
   {
     id: "long-vu",
-    name: "Lông vũ 100%",
-    headline: "Áo khoác lông vũ 100%",
-    lead: "Khi nhiệt độ giảm sâu, một chiếc áo khoác phù hợp sẽ trở thành người bạn đồng hành không thể thiếu cho mọi hoạt động thường ngày.",
+    name: "LÔNG VŨ 100%",
+    headline: "LÔNG VŨ 100% – Đồng hành cùng những ngày gió lạnh",
+    lead: "Khi nhiệt độ giảm sâu, một chiếc áo khoác phù hợp sẽ trở thành người bạn đồng hành không thể thiếu. Các sản phẩm áo khoác lông vũ 100% của CANIFA mang đến thêm lựa chọn cho những ngày lạnh, phù hợp với nhiều hoạt động thường ngày.",
     detail:
-      "Các sản phẩm áo khoác lông vũ 100% của CANIFA mang lại độ ấm nhẹ tênh. Dù trên đường đi làm, trong những buổi dạo phố hay chuyến đi cuối tuần, chiếc áo khoác vẫn giúp hoàn thiện trang phục và tạo dấu ấn riêng.",
+      "Dù là trên đường đến nơi làm việc, trong những buổi dạo phố hay chuyến đi cuối tuần, chiếc áo khoác không chỉ giúp hoàn thiện trang phục mà còn góp phần tạo nên dấu ấn phong cách riêng.",
     image: "/images/down-puffer-vest.jpg",
     proofImage: "/images/store-rack-coats.jpg",
-    proofCaption: "Thiết kế áo khoác và gile lông vũ nhẹ ấm tại cửa hàng CANIFA.",
-    tone: "dark",
+    proofCaption:
+      "Thiết kế áo khoác và gile lông vũ 100% siêu nhẹ, ấm áp từ CANIFA.",
   },
   {
     id: "do-ni-gia-dinh",
-    name: "Đồ nỉ gia đình",
-    headline: "Đồ nỉ gắn kết gia đình",
-    lead: "Mùa đông còn là khoảng thời gian dành cho những buổi đi chơi, chuyến du lịch ngắn ngày hay khoảnh khắc cả gia đình cùng quây quần.",
+    name: "ĐỒ NỈ GIA ĐÌNH",
+    headline: "ĐỒ NỈ GIA ĐÌNH – Ấm áp trong những khoảnh khắc bên nhau",
+    lead: "Mùa đông còn là khoảng thời gian dành cho những buổi đi chơi, những chuyến du lịch ngắn ngày hay những khoảnh khắc cả gia đình cùng quây quần.",
     detail:
-      "Những bộ đồ nỉ gia đình đặt sự thoải mái và tính đồng điệu lên hàng đầu. Không cần mặc giống hệt nhau, mỗi thành viên vẫn giữ cá tính riêng nhưng cùng chia sẻ tinh thần gắn kết.",
+      "Những bộ đồ nỉ gia đình là gợi ý dành cho các hoạt động thường ngày, nơi sự thoải mái và tính đồng điệu được đặt lên hàng đầu. Không cần mặc giống hệt nhau, mỗi thành viên vẫn có thể lựa chọn trang phục phù hợp với cá tính riêng nhưng cùng chia sẻ một tinh thần gắn kết.",
     image: "/images/family-minimal-trio.jpg",
     proofImage: "/images/material-fleece-detail.jpg",
-    proofCaption: "Bề mặt chất liệu nỉ mềm ấm, giữ form thoải mái cho cả gia đình.",
-    tone: "stone",
+    proofCaption:
+      "Bề mặt nỉ mềm mại, giữ ấm thoải mái cho mọi hoạt động gắn kết của cả gia đình.",
   },
 ];
 
-export const ONE_ITEM_VERSIONS: StyleVersion[] = [
+export const QUIZ_QUESTIONS: QuizQuestion[] = [
   {
-    id: "monday",
-    occasion: "Đầu tuần công sở",
-    title: "Thanh lịch ngày đầu tuần",
-    description:
-      "Ngày đầu tuần cần sự gọn gàng và tự tin. Một chiếc áo len tông trung tính phối cùng quần âu hoặc chân váy đứng phom giúp diện mạo sáng bừng mà không hề cứng nhắc.",
-    formula: "Áo giữ nhiệt Warm Plus + Áo len Woolmark + Quần âu hoặc chân váy chữ A",
-    image: "/images/office-chic-news.jpg",
+    id: 1,
+    question:
+      "Khi lựa chọn trang phục cho một ngày mùa đông, bạn ưu tiên điều gì?",
+    options: [
+      {
+        key: "A",
+        text: "Thanh lịch, chỉn chu và phù hợp với nhiều hoàn cảnh.",
+      },
+      {
+        key: "B",
+        text: "Trẻ trung, năng động và có điểm nhấn cá tính.",
+      },
+      {
+        key: "C",
+        text: "Đơn giản, tinh tế và dễ dàng kết hợp.",
+      },
+      {
+        key: "D",
+        text: "Thoải mái, ấm áp và thuận tiện cho cả gia đình.",
+      },
+    ],
   },
   {
-    id: "weekend",
-    occasion: "Cuối tuần xuống phố",
-    title: "Phóng khoáng cuối tuần",
-    description:
-      "Vẫn chiếc áo len yêu thích ấy, chỉ cần đổi sang quần jeans ống suông và đôi sneaker quen thuộc, bạn đã có ngay phiên bản trẻ trung, tự do cho buổi cà phê cuối tuần.",
-    formula: "Áo len phom vừa + Quần jeans ống suông + Sneaker và mũ len",
-    image: "/images/street-casual-couple.jpg",
+    id: 2,
+    question: "Item nào không thể thiếu trong tủ đồ mùa đông của bạn?",
+    options: [
+      { key: "A", text: "Áo khoác dáng dài hoặc áo len cổ cao." },
+      { key: "B", text: "Hoodie, áo khoác cá tính hoặc áo nỉ oversize." },
+      { key: "C", text: "Áo len basic, cardigan hoặc áo giữ nhiệt." },
+      {
+        key: "D",
+        text: "Áo nỉ, áo phao và những món đồ mềm mại, ấm áp.",
+      },
+    ],
   },
   {
-    id: "coldest",
-    occasion: "Ngày gió lạnh sâu",
-    title: "Khoác thêm lớp ngày lạnh",
-    description:
-      "Khi gió mùa về sâu hơn, thêm một chiếc áo khoác lông vũ hoặc áo dạ sáng màu bên ngoài là đủ tạo nên một outfit hoàn toàn mới, ấm áp trọn vẹn mà vẫn giữ gu riêng.",
-    formula: "Warm Plus + Áo len điểm nhấn + Áo khoác lông vũ 100%",
-    image: "/images/mix-match-flatlay.jpg",
+    id: 3,
+    question: "Khi phối đồ, bạn thường thích cách kết hợp nào?",
+    options: [
+      {
+        key: "A",
+        text: "Áo len phối quần âu, khoác ngoài blazer hoặc măng tô.",
+      },
+      { key: "B", text: "Hoodie phối quần jeans rộng và sneaker." },
+      {
+        key: "C",
+        text: "Áo len basic phối quần jeans hoặc quần ống suông.",
+      },
+      {
+        key: "D",
+        text: "Những set đồ đồng điệu, thoải mái và dễ vận động.",
+      },
+    ],
+  },
+  {
+    id: 4,
+    question:
+      "Nếu có một buổi đi chơi vào cuối tuần mùa đông, bạn sẽ chọn outfit nào?",
+    options: [
+      {
+        key: "A",
+        text: "Một set đồ thanh lịch, thời thượng để tự tin xuất hiện.",
+      },
+      {
+        key: "B",
+        text: "Outfit nổi bật, phá cách để thể hiện cá tính.",
+      },
+      { key: "C", text: "Trang phục tối giản nhưng vẫn có gu." },
+      {
+        key: "D",
+        text: "Set đồ ấm áp, thoải mái để tận hưởng thời gian bên người thân.",
+      },
+    ],
+  },
+  {
+    id: 5,
+    question:
+      "Bạn muốn mọi người nhớ đến phong cách của mình bởi điều gì?",
+    options: [
+      { key: "A", text: "Sự thanh lịch và chuyên nghiệp." },
+      { key: "B", text: "Sự trẻ trung và khác biệt." },
+      { key: "C", text: "Sự tinh tế và tối giản." },
+      { key: "D", text: "Sự gần gũi và ấm áp." },
+    ],
   },
 ];
+
+export const QUIZ_RESULTS: Record<"A" | "B" | "C" | "D", QuizResultProfile> = {
+  A: {
+    key: "A",
+    styleName: "Office Chic – Thanh lịch, hiện đại",
+    tagline: "Chỉn chu, thời thượng và luôn có điểm nhấn tinh tế.",
+    description:
+      "Bạn yêu thích sự thanh lịch, chuyên nghiệp nhưng không hề cứng nhắc. Một chiếc áo len Woolmark cổ cao phối cùng quần âu và áo khoác dáng dài sẽ giúp bạn tự tin tỏa sáng từ công sở đến những buổi hẹn cuối ngày.",
+    recommendedLookId: "office-chic",
+    image: "/images/office-chic-news.jpg",
+    suggestedItems: [
+      "Áo len Woolmark cổ cao / cổ tròn",
+      "Áo khoác dạ hoặc blazer dáng thanh lịch",
+      "Quần âu hoặc chân váy chữ A",
+    ],
+  },
+  B: {
+    key: "B",
+    styleName: "Street Style – Năng động, cá tính",
+    tagline: "Trẻ trung, phóng khoáng và tràn đầy năng lượng xuống phố.",
+    description:
+      "Bạn không ngại thử nghiệm màu sắc mới và những phom dáng phá cách. Hoodie, áo nỉ oversize hay áo len kẻ ngang phối cùng quần jeans ống rộng và sneaker chính là công thức giúp bạn bật chất riêng mỗi lần xuất hiện.",
+    recommendedLookId: "street-style",
+    image: "/images/street-stripe-knit.jpg",
+    suggestedItems: [
+      "Hoodie / áo nỉ oversize hoặc áo len dáng rộng",
+      "Áo giữ nhiệt Warm Plus lớp trong",
+      "Quần jeans ống rộng & sneaker",
+    ],
+  },
+  C: {
+    key: "C",
+    styleName: "Minimal Style – Tối giản, tinh tế",
+    tagline: "Đơn giản, chuẩn phom và cuốn hút từ những gam màu trung tính.",
+    description:
+      "Bạn tin rằng vẻ đẹp bền vững nằm ở chất liệu và sự vừa vặn. Áo len basic, cardigan cùng áo giữ nhiệt Warm Plus trên bảng màu be – kem – xám trung tính mang lại tổng thể tinh tế, dễ ứng dụng trong mọi hoàn cảnh.",
+    recommendedLookId: "minimal-style",
+    image: "/images/minimal-refined-ease.jpg",
+    suggestedItems: [
+      "Áo len basic hoặc cardigan tông trung tính",
+      "Áo giữ nhiệt Warm Plus ôm gọn",
+      "Quần ống suông tối giản",
+    ],
+  },
+  D: {
+    key: "D",
+    styleName: "Casual Chic – Ấm áp, thoải mái",
+    tagline: "Gần gũi, êm ái và gắn kết trọn vẹn bên những người thân yêu.",
+    description:
+      "Sự thoải mái, ấm áp và tinh thần đồng điệu luôn là ưu tiên hàng đầu của bạn. Những bộ đồ nỉ gia đình mềm mại và áo khoác lông vũ 100% siêu nhẹ từ CANIFA sẽ đồng hành cùng bạn trong mọi khoảnh khắc mùa đông đáng nhớ.",
+    recommendedLookId: "family-look",
+    image: "/images/family-minimal-trio.jpg",
+    suggestedItems: [
+      "Bộ đồ nỉ gia đình mềm ấm, dễ vận động",
+      "Áo khoác lông vũ 100% siêu nhẹ",
+      "Set đồ đồng điệu màu sắc cho cả nhà",
+    ],
+  },
+};
 
 export const CHALLENGE_STEPS = [
   {
-    title: "Chọn thiết kế mùa đông",
-    body: "Lựa chọn những sản phẩm mùa đông CANIFA phù hợp với phong cách và nhu cầu của bạn.",
+    title: "Chọn item yêu thích",
+    body: "Chọn item mùa đông CANIFA bạn yêu thích.",
   },
   {
-    title: "Tự phối chất riêng",
-    body: "Tự do kết hợp một outfit mùa đông mang dấu ấn cá nhân. Đừng ngại thử gam màu hay cách phối mới.",
+    title: "Tự tin mix & match",
+    body: "Tự tin mix & match, tạo outfit mang dấu ấn riêng.",
   },
   {
-    title: "Ghi lại và chia sẻ",
-    body: "Chụp ảnh hoặc quay video outfit của bạn và đăng tải công khai trên Facebook, Instagram hoặc TikTok.",
+    title: "Ghi lại & chia sẻ",
+    body: "Chụp ảnh hoặc quay video outfit và đăng công khai trên Facebook, Instagram hoặc TikTok.",
   },
   {
-    title: "Gắn thẻ dự thi",
-    body: "Sử dụng đầy đủ bộ hashtag #AmTronMuaDong #DepTronChatRieng #CANIFAWinterStyle và gắn thẻ fanpage CANIFA.",
+    title: "Gắn thẻ & hashtag",
+    body: "Gắn thẻ fanpage CANIFA và thêm hashtag: #AmTronMuaDong #DepTronChatRieng #CANIFAWinterStyle.",
   },
 ];
 
 export const CHALLENGE_PRIZES = [
   {
-    count: "1 giải",
+    count: "01 giải",
     name: "Đẹp trọn chất riêng",
-    criteria: "Dành cho outfit thể hiện dấu ấn cá nhân và sự sáng tạo nổi bật nhất.",
+    criteria: "Outfit sáng tạo, thể hiện cá tính nổi bật.",
   },
   {
-    count: "2 giải",
-    name: "Phối đồ ấn tượng",
-    criteria: "Dành cho những cách kết hợp trang phục độc đáo và có tính ứng dụng cao.",
+    count: "02 giải",
+    name: "Phối đồ cực chất",
+    criteria: "Cách mix & match độc đáo, đầy tính ứng dụng.",
   },
   {
-    count: "2 giải",
-    name: "Yêu thích nhất",
-    criteria: "Dành cho các bài dự thi nhận được nhiều lượt tương tác hợp lệ nhất.",
+    count: "02 giải",
+    name: "Được yêu thích nhất",
+    criteria: "Bài dự thi có lượt tương tác cao nhất.",
   },
 ];

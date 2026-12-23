@@ -1,17 +1,20 @@
 @import "tailwindcss";
 
 :root {
-  --bg-ground: #ffffff;
-  --bg-surface: #f4f6f9;
-  --bg-surface-alt: #e8edf3;
-  --bg-slate: #333f48;
-  --bg-slate-deep: #252f37;
-  --ink-primary: #333f48;
-  --ink-muted: #5c6b7a;
-  --ink-on-dark: #ffffff;
-  --ink-on-dark-muted: #c9d2dc;
+  --bg-ground: #faf6f0;
+  --bg-surface: #ffffff;
+  --bg-surface-warm: #f3ece3;
+  --bg-surface-blush: #fdf2f0;
+  --bg-border-warm: #e6d8ca;
   --brand-red: #da291c;
   --brand-red-hover: #b82015;
+  --brand-crimson: #9e1b14;
+  --brand-crimson-deep: #82140e;
+  --ink-primary: #3b2322;
+  --ink-muted: #6e5350;
+  --ink-on-red: #ffffff;
+  --ink-on-red-muted: #fce6e4;
+  --accent-camel: #c89d74;
   --font-fb: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", var(--font-roboto), Helvetica, Arial, sans-serif;
 }
 
@@ -45,7 +48,9 @@ body {
   font-weight: 700;
 }
 
-/* Vertical Slat / Louver Blind Wipe */
+/* ================================================================
+   VERTICAL SLAT / LOUVER BLIND WIPE
+================================================================ */
 @keyframes slatReveal {
   0% {
     transform: scaleX(1);
@@ -62,10 +67,12 @@ body {
   animation: slatReveal 680ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-/* Vertical title clip reveal */
+/* ================================================================
+   VERTICAL TITLE CLIP REVEAL
+================================================================ */
 @keyframes titleClipUp {
   0% {
-    transform: translateY(105%);
+    transform: translateY(108%);
     opacity: 0;
   }
   100% {
@@ -75,40 +82,227 @@ body {
 }
 
 .title-clip-enter {
-  animation: titleClipUp 620ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: titleClipUp 680ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-/* Progressive subtle entrance */
+/* ================================================================
+   KINETIC INFINITE MARQUEE
+================================================================ */
+@keyframes marqueeScroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 28s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* ================================================================
+   FLOATING AMBIENT GLOW ORBS
+================================================================ */
+@keyframes floatSlow {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(18px, -22px, 0) scale(1.06);
+  }
+}
+
+@keyframes floatSlowReverse {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-20px, 18px, 0) scale(0.95);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 9s ease-in-out infinite;
+}
+
+.animate-float-reverse {
+  animation: floatSlowReverse 11s ease-in-out infinite;
+}
+
+/* ================================================================
+   REFINED EDITORIAL SCROLL REVEALS (Silky, Weightless, Zero Jarring Jumps)
+================================================================ */
 .reveal-item {
   transition:
-    opacity 600ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 850ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 950ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
 }
 
 .reveal-pending {
-  opacity: 0.15;
-  transform: translateY(18px);
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+}
+
+.reveal-pending.reveal-left {
+  transform: translate3d(-18px, 12px, 0);
+}
+
+.reveal-pending.reveal-right {
+  transform: translate3d(18px, 12px, 0);
+}
+
+.reveal-pending.reveal-scale {
+  transform: translate3d(0, 20px, 0);
 }
 
 .reveal-item.is-visible {
   opacity: 1;
-  transform: translateY(0);
+  transform: translate3d(0, 0, 0);
+}
+
+/* ================================================================
+   LUXURY EDITORIAL PHOTO REVEAL (Soft Clip-Path + Gentle Settle)
+================================================================ */
+.curtain-frame {
+  position: relative;
+  overflow: hidden;
+  transition:
+    clip-path 1100ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 900ms cubic-bezier(0.22, 1, 0.36, 1);
+  clip-path: inset(0% 0% 0% 0%);
+  will-change: clip-path, opacity;
+}
+
+.curtain-frame img:not([data-scroll-zoom]) {
+  transition: transform 1300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-pending .curtain-frame,
+.curtain-frame.reveal-pending {
+  clip-path: inset(8% 0% 0% 0%);
+  opacity: 0;
+}
+
+.reveal-pending .curtain-frame img:not([data-scroll-zoom]),
+.curtain-frame.reveal-pending img:not([data-scroll-zoom]) {
+  transform: scale(1.07);
+}
+
+.is-visible .curtain-frame,
+.curtain-frame.is-visible {
+  clip-path: inset(0% 0% 0% 0%);
+  opacity: 1;
+}
+
+.is-visible .curtain-frame img:not([data-scroll-zoom]),
+.curtain-frame.is-visible img:not([data-scroll-zoom]) {
+  transform: scale(1);
+}
+
+/* ================================================================
+   SHIMMER SWEEP ON EDITORIAL CARDS & BUTTONS
+================================================================ */
+.sheen-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.sheen-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 65%;
+  height: 100%;
+  background: linear-gradient(
+    110deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.45) 50%,
+    transparent 80%
+  );
+  transform: skewX(-20deg);
+  transition: left 750ms cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.sheen-card:hover::before {
+  left: 140%;
+}
+
+/* ================================================================
+   VERSION / TAB FADE-RISE TRANSITION
+================================================================ */
+@keyframes panelRiseIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.panel-rise-in {
+  animation: panelRiseIn 520ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* ================================================================
+   SCROLL INDICATOR PULSE
+================================================================ */
+@keyframes scrollDot {
+  0% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  70% {
+    transform: translateY(10px);
+    opacity: 0.2;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.animate-scroll-dot {
+  animation: scrollDot 1.8s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  .slat-bar {
+  .slat-bar,
+  .title-clip-enter,
+  .animate-marquee,
+  .animate-float-slow,
+  .animate-float-reverse,
+  .panel-rise-in,
+  .animate-scroll-dot {
     animation: none !important;
+  }
+  .slat-bar {
     opacity: 0 !important;
   }
-  .title-clip-enter {
-    animation: none !important;
-  }
   .reveal-item,
-  .reveal-pending {
+  .reveal-pending,
+  .curtain-frame,
+  .curtain-frame img {
     opacity: 1 !important;
+    clip-path: none !important;
     transform: none !important;
     transition: none !important;
   }
